@@ -93,6 +93,10 @@
             </fieldset>
         }
         <div class="buttons"><button class="primary" @onclick="B_Set_Click">Set</button><button @onclick="B_Clear_Click">Clear</button></div>
-        <p class="muted">@((GameInfo.Strings.ItemDataSource.Length - 1).ToString("N0")) items are available.</p>
+        <p class="muted">@((Choices.Length - 1).ToString("N0")) items are available.</p>
+        @if (!SAV.Layout.Has600Content)
+        {
+            <p class="muted">This save is older than 3.0.0, so items added in 3.0.0 are hidden.</p>
+        }
     </fieldset>
 </div>
